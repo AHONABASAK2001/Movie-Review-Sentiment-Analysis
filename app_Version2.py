@@ -522,6 +522,8 @@ show_download(filtered, "all_movies.csv")
 # ------------------------------------------------------------
 # Sentiment explorer
 # ------------------------------------------------------------
+    st.dataframe(filtered, use_container_width=True, hide_index=True, height=600)
+
 elif page == "💬 Sentiment explorer":
 # Sentiment explorer content goes here, indented four spaces
     st.header("💬 Sentiment explorer")
