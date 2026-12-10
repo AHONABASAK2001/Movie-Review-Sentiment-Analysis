@@ -318,6 +318,12 @@ st.sidebar.markdown("### Filters")
 
 filtered = master.copy()
 
+movie_query = st.sidebar.text_input("Search movie titles")
+if movie_query:
+    filtered = filtered[
+        filtered["Movie"].str.contains(movie_query, case=False, na=False)
+    ]
+
 if "Dominant Sentiment" in filtered.columns:
     available_sentiments = sorted(
         filtered["Dominant Sentiment"].dropna().astype(str).unique().tolist()
@@ -502,8 +508,15 @@ if page == "✨ Overview":
         else:
             st.info("Sentiment Score was not found in the master file.")
 
-    st.subheader("Preview")
-    st.dataframe(filtered.head(15), use_container_width=True, hide_index=True)
+st.subheader("All movies")
+st.caption(f"Showing {len(filtered):,} matching movies.")
+st.dataframe(
+    filtered,
+    use_container_width=True,
+    hide_index=True,
+    height=600,
+)
+show_download(filtered, "all_movies.csv")
 
 
 # ------------------------------------------------------------
