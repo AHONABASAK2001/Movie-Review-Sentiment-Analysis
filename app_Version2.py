@@ -523,6 +523,7 @@ show_download(filtered, "all_movies.csv")
 # Sentiment explorer
 # ------------------------------------------------------------
 elif page == "💬 Sentiment explorer":
+# Sentiment explorer content goes here, indented four spaces
     st.header("💬 Sentiment explorer")
     st.caption("Filter, compare, and inspect sentiment results for individual movies.")
 
